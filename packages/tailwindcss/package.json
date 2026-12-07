@@ -1,0 +1,79 @@
+{
+  "name": "@datarose/tailwindcss",
+  "version": "4.3.5",
+  "description": "Tailwind CSS distribution with build-time class name obfuscation.",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/lib.d.mts",
+      "style": "./dist/upstream/index.css",
+      "require": "./dist/lib.js",
+      "import": "./dist/lib.mjs"
+    },
+    "./obfuscate": {
+      "types": "./dist/obfuscate.d.mts",
+      "import": "./dist/obfuscate.mjs",
+      "require": "./dist/obfuscate.cjs"
+    },
+    "./vite": {
+      "types": "./dist/vite.d.mts",
+      "import": "./dist/vite.mjs"
+    },
+    "./plugin": {
+      "require": "./dist/upstream/plugin.js",
+      "import": "./dist/upstream/plugin.mjs"
+    },
+    "./plugin.js": {
+      "require": "./dist/upstream/plugin.js",
+      "import": "./dist/upstream/plugin.mjs"
+    },
+    "./defaultTheme": {
+      "require": "./dist/upstream/default-theme.js",
+      "import": "./dist/upstream/default-theme.mjs"
+    },
+    "./defaultTheme.js": {
+      "require": "./dist/upstream/default-theme.js",
+      "import": "./dist/upstream/default-theme.mjs"
+    },
+    "./colors": {
+      "require": "./dist/upstream/colors.js",
+      "import": "./dist/upstream/colors.mjs"
+    },
+    "./colors.js": {
+      "require": "./dist/upstream/colors.js",
+      "import": "./dist/upstream/colors.mjs"
+    },
+    "./lib/util/flattenColorPalette": {
+      "require": "./dist/upstream/flatten-color-palette.js",
+      "import": "./dist/upstream/flatten-color-palette.mjs"
+    },
+    "./lib/util/flattenColorPalette.js": {
+      "require": "./dist/upstream/flatten-color-palette.js",
+      "import": "./dist/upstream/flatten-color-palette.mjs"
+    },
+    "./package.json": "./package.json",
+    "./index.css": "./dist/upstream/index.css",
+    "./index": "./dist/upstream/index.css",
+    "./preflight.css": "./dist/upstream/preflight.css",
+    "./preflight": "./dist/upstream/preflight.css",
+    "./theme.css": "./dist/upstream/theme.css",
+    "./theme": "./dist/upstream/theme.css",
+    "./utilities.css": "./dist/upstream/utilities.css",
+    "./utilities": "./dist/upstream/utilities.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node --test test/",
+    "prepack": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "tailwindcss": "4.3.5"
+  }
+}
