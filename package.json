@@ -1,0 +1,9 @@
+{
+  "name": "tailwindcss-patches",
+  "private": true,
+  "packageManager": "pnpm@12.15.0",
+  "scripts": {
+    "build": "pnpm --filter @datarose/tailwindcss build",
+    "test": "pnpm --filter @datarose/tailwindcss test"
+  }
+}
