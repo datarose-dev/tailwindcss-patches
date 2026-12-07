@@ -11,17 +11,17 @@
     ".": {
       "types": "./dist/lib.d.mts",
       "style": "./dist/upstream/index.css",
-      "require": "./dist/lib.js",
+      "require": "./dist/lib.cjs",
       "import": "./dist/lib.mjs"
     },
     "./obfuscate": {
-      "types": "./dist/obfuscate.d.mts",
-      "import": "./dist/obfuscate.mjs",
+      "types": "./dist/obfuscate.d.ts",
+      "import": "./dist/obfuscate.js",
       "require": "./dist/obfuscate.cjs"
     },
     "./vite": {
-      "types": "./dist/vite.d.mts",
-      "import": "./dist/vite.mjs"
+      "types": "./dist/vite.d.ts",
+      "import": "./dist/vite.js"
     },
     "./plugin": {
       "require": "./dist/upstream/plugin.js",
@@ -70,10 +70,14 @@
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
     "test": "node scripts/build.mjs && node --test test/",
     "prepack": "node scripts/build.mjs"
   },
   "devDependencies": {
-    "tailwindcss": "4.3.5"
+    "@types/node": "26.6.11",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3",
+    "vite": "8.4.1"
   }
 }

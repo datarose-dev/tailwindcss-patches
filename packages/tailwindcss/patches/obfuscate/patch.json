@@ -1,0 +1,9 @@
+{
+  "name": "obfuscate",
+  "description": "Rewrites generated class selectors and exposes the class mapping.",
+  "files": [
+    { "from": "files/lib.mjs", "to": "lib.mjs" },
+    { "from": "files/lib.cjs", "to": "lib.cjs" },
+    { "from": "files/lib.d.mts", "to": "lib.d.mts" }
+  ]
+}

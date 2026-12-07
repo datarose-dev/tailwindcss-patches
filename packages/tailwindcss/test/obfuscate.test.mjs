@@ -9,7 +9,7 @@ import {
   obfuscateCss,
   obfuscatedName,
   rewriteClassAttributes,
-} from '../dist/obfuscate.mjs'
+} from '../dist/obfuscate.js'
 import { compile } from '../dist/lib.mjs'
 
 const packageDir = join(dirname(fileURLToPath(import.meta.url)), '..')

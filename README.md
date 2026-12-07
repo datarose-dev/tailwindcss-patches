@@ -8,16 +8,46 @@ CSS and the markup use random names that change on every build.
 
 ## Layout
 
-- `packages/tailwindcss` — the published package. `scripts/build.mjs` copies the
-  upstream `tailwindcss` distribution into `dist/upstream` and applies every
-  patch registered in `scripts/patches/index.mjs`.
-- `crates` — Rust crates, for patch tooling that needs to work with Tailwind's
-  internals directly. Empty for now.
+- `packages/tailwindcss` — the published package. Its sources are TypeScript and
+  compile to `dist` during the build. `scripts/build.mjs` copies the upstream
+  `tailwindcss` distribution into `dist/upstream` and then applies every patch
+  directory under `packages/tailwindcss/patches`.
 
-Patches are separate modules with a `name`, a `description` and an `apply`
-function. Adding one means creating a module and listing it in
-`scripts/patches/index.mjs`; the build output is the upstream distribution with
-every registered patch applied in order.
+## Patch files
+
+A patch is a directory with a `patch.json` manifest and the files it installs:
+
+```
+patches/obfuscate/
+  patch.json
+  files/lib.mjs
+  files/lib.cjs
+  files/lib.d.mts
+```
+
+```json
+{
+  "name": "obfuscate",
+  "description": "Rewrites generated class selectors and exposes the class mapping.",
+  "files": [
+    { "from": "files/lib.mjs", "to": "lib.mjs" }
+  ],
+  "remove": []
+}
+```
+
+`from` is relative to the patch directory, `to` is relative to the package
+`dist`. Both are checked and must stay inside their directory. Directories are
+applied in name order, so prefix a patch with a number when it has to run
+before another one. The upstream tree itself is never modified, so updating it
+means changing the pinned `tailwindcss` version and running the tests.
+
+This is the smallest mechanism that fits the problem: the upstream entry points
+are generated files, and a patch only replaces or adds whole files. For source
+forks that carry real edits, unified diffs applied with `git apply`, or a
+vendored upstream tree merged with `git subtree`, are the established
+alternatives. Both keep upstream history; neither needs a TypeScript-specific
+tool.
 
 ## Build and test
 
